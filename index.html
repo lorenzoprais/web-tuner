@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="title">Afinador Analógico</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="note-display">
+            <span class="note-prev">E</span>
+            <span class="note-prev">F</span>
+            <span class="note" id="note">A</span>
+            <span class="note-next">G</span>
+            <span class="note-next">G<span class="sharp">#</span></span>
+        </div>
+        <div class="frequency" id="frequency">440.0 Hz</div>
+        <div class="tuner">
+            <div class="gauge">
+                <div class="needle" id="needle"></div>
+                <!-- Flat group -->
+                <div class="tick far" style="--angle: -60deg;">|</div>
+                <div class="tick far" style="--angle: -50deg;">|</div>
+                <div class="tick flat far" style="--angle: -70deg;">&#9837;</div>
+
+                <!-- Center group -->
+                <div class="tick center"
+                    style="--angle: -1.44deg; transform: rotate(var(--angle)) translateY(-119.67px);">
+                    |
+                </div>
+                <div class="tick center" style="--angle: 3.5deg;">|</div>
+
+                <!-- Sharp group -->
+                <div class="tick sharp far" style="--angle: 70deg;">&#9839;</div>
+                <div class="tick far" style="--angle: 60deg;">|</div>
+                <div class="tick far" style="--angle: 50deg;">|</div>
+
+            </div>
+        </div>
+        <button id="start-btn" data-i18n="startButton">Iniciar</button>
+    </div>
+
+    <footer><a href="https://github.com/lorenzoprais/web-tuner">web-tuner</a> © 2025 by <a href="https://github.com/lorenzoprais">Lorenzo Costa Prais</a> is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" style="width: 16px; height: 16px; margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" style="width: 16px; height: 16px; margin-left: .2em;">
+<img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" style="width: 16px; height: 16px; margin-left: .2em;"></footer>
+
+    <script src="language.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            setLanguage(getBrowserLanguage());
+        });
+    </script>
+    <script src="tuner.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

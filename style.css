@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(ellipse at center, #0f0f23 0%, #000000 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+    z-index: -1;
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(1deg);
+    }
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: rgba(15, 15, 35, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(120, 219, 255, 0.6), transparent);
+}
+
+.note-display {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.note-prev,
+.note-next {
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.note {
+    color: #00ff88;
+    font-size: 64px;
+    font-weight: 900;
+    text-shadow:
+        0 0 20px rgba(0, 255, 136, 0.5),
+        0 0 40px rgba(0, 255, 136, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+    position: relative;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.frequency {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #78dbff;
+    font-weight: 500;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(120, 219, 255, 0.3);
+}
+
+.tuner {
+    position: relative;
+    height: 280px;
+    margin: 20px 0;
+}
+
+.gauge {
+    position: relative;
+    width: 280px;
+    height: 140px;
+    margin: auto;
+    border-top: 4px solid rgba(255, 255, 255, 0.2);
+    border-radius: 140px 140px 0 0;
+    background:
+        radial-gradient(ellipse at bottom, rgba(0, 255, 136, 0.1) 0%, transparent 70%),
+        rgba(255, 255, 255, 0.03);
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.3),
+        0 4px 16px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.gauge::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, #00ff88 0%, #00cc6a 100%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow:
+        0 0 20px rgba(0, 255, 136, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    z-index: 10;
+}
+
+.needle {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 3px;
+    height: 150px;
+    background: linear-gradient(to top, #ff4757 0%, #ff6b81 100%);
+    transform-origin: bottom center;
+    transform: rotate(0deg) translateX(-50%);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+    box-shadow:
+        0 0 20px rgba(255, 71, 87, 0.6),
+        0 0 40px rgba(255, 71, 87, 0.3);
+    z-index: 5;
+}
+
+.needle::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #ff4757;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px rgba(255, 71, 87, 0.8);
+}
+
+.tick {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: rotate(var(--angle)) translateY(-150px);
+    transform-origin: bottom center;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.tick.center {
+    transform: rotate(var(--angle)) translateY(-150px);
+    color: #00ff88;
+    font-size: 20px;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+}
+
+.tick.near-center {
+    transform: rotate(var(--angle)) translateY(-152px);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tick.far {
+    transform: rotate(var(--angle)) translateY(-158px);
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.tick.flat {
+    color: #55aaff;
+    text-shadow: 0 0 12px rgba(85, 170, 255, 0.6);
+    font-size: 24px;
+}
+
+.tick.sharp {
+    color: #ff6b81;
+    text-shadow: 0 0 12px rgba(255, 107, 129, 0.6);
+    font-size: 24px;
+}
+
+button {
+    margin-top: 40px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        0 4px 16px rgba(0, 255, 136, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px rgba(0, 255, 136, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+footer {
+    margin-top: 60px;
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+
+    .note {
+        font-size: 48px;
+    }
+
+    .note-display {
+        font-size: 20px;
+    }
+
+    .gauge {
+        width: 240px;
+        height: 120px;
+    }
+
+    .needle {
+        height: 130px;
+    }
+
+    .tick {
+        transform: rotate(var(--angle)) translateY(-130px);
+    }
+
+    .tick.center {
+        transform: rotate(var(--angle)) translateY(-130px);
+    }
+
+    .tick.near-center {
+        transform: rotate(var(--angle)) translateY(-132px);
+    }
+
+    .tick.far {
+        transform: rotate(var(--angle)) translateY(-138px);
+    }
+}
+
+/* Adicionar efeitos de brilho quando em uso */
+.tuner.active .gauge {
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.3),
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        0 0 40px rgba(0, 255, 136, 0.2);
+}
+
+.tuner.active .needle {
+    box-shadow:
+        0 0 30px rgba(255, 71, 87, 0.8),
+        0 0 60px rgba(255, 71, 87, 0.4);
+}
